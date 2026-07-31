@@ -1,0 +1,2 @@
+-- Baseline migration. No tables yet; establishes the Flyway schema history.
+-- Real schema (users, stations, parcels, ...) lands with each module.

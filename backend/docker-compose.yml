@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DB_NAME:-parcelgh}
+      POSTGRES_USER: ${DB_USERNAME:-parcelgh}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-parcelgh}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-parcelgh}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: .
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-parcelgh}
+      DB_USERNAME: ${DB_USERNAME:-parcelgh}
+      DB_PASSWORD: ${DB_PASSWORD:-parcelgh}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
