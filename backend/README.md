@@ -70,10 +70,34 @@ This spins up PostgreSQL and the backend together:
 docker compose up --build
 ```
 
-- Backend: http://localhost:8080 (override the host port with `BACKEND_PORT`, e.g.
-  `BACKEND_PORT=8090 docker compose up --build`, if 8080 is already taken on your machine)
+- Backend: http://localhost:8080
 - Swagger UI: http://localhost:8080/swagger-ui/index.html
 - Health check: http://localhost:8080/actuator/health
+
+If port 8080 is already in use on your machine (`Error response from daemon: ports are not
+available ... bind: Only one usage of each socket address is normally permitted`), override the
+host port with `BACKEND_PORT`:
+
+```bash
+# bash / Git Bash
+BACKEND_PORT=8090 docker compose up --build
+```
+
+```powershell
+# PowerShell
+$env:BACKEND_PORT="8090"; docker compose up --build
+```
+
+**To stop it:**
+
+- If it's running attached in your terminal (no `-d` flag), press **Ctrl+C**.
+- If you started it detached or want to stop it from another terminal:
+  ```bash
+  docker compose stop
+  ```
+  This keeps the containers and the Postgres data volume around — `docker compose up -d`
+  brings them right back. Use `docker compose down` instead if you also want the containers
+  removed (add `-v` to also delete the data volume).
 
 ## Database Migrations
 
